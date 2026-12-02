@@ -1,5 +1,8 @@
-/* Interatividade dos gráficos: linha-guia e balão por dia (gráfico diário) e balão nas barras (idade).
-   Sem bibliotecas. Sem este arquivo a página continua completa, só sem o balão. */
+/* Interatividade dos gráficos: linha-guia e balão por dia (gráficos diários) e balão nas barras (idade).
+   Sem bibliotecas. Sem este arquivo a página continua completa, só sem o balão.
+   Cada gráfico diário é um .rp-chart com data-rows (JSON). Opcionais:
+   data-n (dias do mês, padrão 31), data-month (padrão 10),
+   data-series (JSON [{k, l}], padrão Instagram e TikTok), data-unit (padrão " views"). */
 (function () {
   var nf = function (n) { return Number(n).toLocaleString('pt-BR'); };
 
@@ -23,11 +26,17 @@
     };
   }
 
-  /* Gráfico diário: Instagram x TikTok */
-  var dayHost = document.getElementById('grafico-diario');
-  if (dayHost && dayHost.dataset.rows) {
+  /* Gráficos diários */
+  document.querySelectorAll('.rp-chart[data-rows]').forEach(function (dayHost) {
     var svg = dayHost.querySelector('svg');
+    if (!svg) return;
     var rows = JSON.parse(dayHost.dataset.rows);
+    var N = Number(dayHost.dataset.n || 31);
+    var month = dayHost.dataset.month || '10';
+    var series = dayHost.dataset.series
+      ? JSON.parse(dayHost.dataset.series)
+      : [{ k: 'ig', l: 'Instagram' }, { k: 'tt', l: 'TikTok' }];
+    var unit = dayHost.dataset.unit != null ? dayHost.dataset.unit : ' views';
     var NS = 'http://www.w3.org/2000/svg';
     var L = 46, R = 16, W = 760;
     svg.querySelectorAll('title').forEach(function (n) { n.remove(); }); // usa o balão próprio
@@ -46,15 +55,16 @@
     var move = function (e) {
       var bb = svg.getBoundingClientRect();
       var px = (e.clientX - bb.left) / bb.width * W;
-      var d = Math.max(1, Math.min(31, Math.round(1 + (px - L) / (W - L - R) * 30)));
+      var d = Math.max(1, Math.min(N, Math.round(1 + (px - L) / (W - L - R) * (N - 1))));
       var r = rows[d - 1];
       if (!r) return;
-      var gx = L + (d - 1) * (W - L - R) / 30;
+      var gx = L + (d - 1) * (W - L - R) / (N - 1);
       guide.setAttribute('x1', gx);
       guide.setAttribute('x2', gx);
       guide.style.display = '';
       dots.forEach(function (c) { c.setAttribute('r', Number(c.dataset.d) === d ? 4.6 : 2.6); });
-      tip.show(d + '/10 · Instagram ' + nf(r.ig) + ' · TikTok ' + nf(r.tt) + ' views', e.clientX, e.clientY);
+      var parts = series.map(function (s) { return s.l + ' ' + nf(r[s.k]); });
+      tip.show(d + '/' + month + ' · ' + parts.join(' · ') + unit, e.clientX, e.clientY);
     };
     var leave = function () {
       guide.style.display = 'none';
@@ -64,7 +74,7 @@
     svg.addEventListener('pointermove', move);
     svg.addEventListener('pointerdown', move);
     svg.addEventListener('pointerleave', leave);
-  }
+  });
 
   /* Gráfico de idade: balão em cada barra */
   var ageHost = document.getElementById('grafico-idade');
