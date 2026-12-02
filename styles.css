@@ -50,4 +50,13 @@ color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetic
 .rp-logo{width:104px;height:auto;display:block}
 .rp details{margin-top:18px;font-size:.88rem}.rp summary{cursor:pointer;font-weight:600}
 .rp-how td{vertical-align:top}.rp-how td:first-child{min-width:150px}
+.rp-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;margin-bottom:8px}
+.rp-nav a,.rp-go{color:var(--pinkd);font-weight:600;text-decoration:none}.rp-nav a:hover,.rp-go:hover{text-decoration:underline}
+.rp-month{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:10px;padding:16px 18px;border-top:6px solid var(--pink);color:var(--ink);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s}
+.rp-month:hover,.rp-month:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.rp-month h3{font-size:1.5rem}.rp-month p{margin:0;font-size:.92rem}
+.rp-tag{align-self:flex-start;font-size:.72rem;font-weight:600;padding:2px 10px;border-radius:999px}
+.rp-tag-ok{background:var(--greenl)}.rp-tag-wip{background:var(--yellowl)}
+.rp-mini{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem}.rp-mini b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.15rem}
+.rp-empty{display:flex;align-items:center;justify-content:center;min-height:160px;padding:16px;text-align:center;border:2px dashed #E6DB9A}.rp-empty p{margin:0;font-size:.9rem}
 @media print{.rp{background-image:none;box-shadow:none}.rp-sec{break-inside:avoid-page}}
